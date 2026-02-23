@@ -2,7 +2,8 @@ import { Routes, Route } from "react-router-dom";
 import Footer from "./components/Footer";
 import NavBar from "./components/NavBar";
 import MainBody from "./components/MainBody";
-import ResultsPage from "./components/ResultsPage";
+import ResultsPage from "./pages/ResultsPage.tsx";
+import FavouritesPage from "./pages/FavouritesPage";
 
 function App() {
 
@@ -15,6 +16,7 @@ function App() {
               <Routes>
                   <Route path="/" element={<MainBody />} />
                   <Route path="/results" element={<ResultsPage />} />
+                  <Route path="/favourites" element={<FavouritesPage />} />
               </Routes>
           </main>
 
