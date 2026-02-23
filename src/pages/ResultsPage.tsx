@@ -6,6 +6,7 @@ import { Heart } from "lucide-react";
 import { toggleFavourite, isFavourite } from "../utils/favourites";
 
 
+
 export default function ResultsPage(){
 
     const [searchParams] = useSearchParams();
@@ -14,7 +15,7 @@ export default function ResultsPage(){
     const [books, setBooks] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
 
-    const [favs, setFavs] = useState<any[]>([]);
+    const [, setRefresh] = useState(false);
 
     useEffect(() => {
         async function fetchBooks() {
@@ -68,7 +69,10 @@ export default function ResultsPage(){
                             </p>
 
                             <button
-                                onClick={() => setFavs(toggleFavourite(book))}
+                                onClick={() => {
+                                    toggleFavourite(book);
+                                    setRefresh((r) => !r);
+                                }}
                                 className="absolute bottom-2 right-2">
                                 <Heart className={`w-5 h-5 ${fav ? "fill-red-500 text-red-500" : "text-slate-400"}`}/>
                             </button>

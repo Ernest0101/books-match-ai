@@ -37,3 +37,8 @@ export function removeFavourite(id: string) {
     saveFavourites(updated);
     return updated;
 }
+
+export function clearFavourites() {
+    localStorage.removeItem(KEY);
+    return [];
+}
